@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Login - JastipKu{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <i class="bi bi-box-arrow-in-right" style="font-size: 3rem; color: var(--primary-color);"></i>
+                    <h2 class="mt-3">Login</h2>
+                    <p class="text-muted">Masuk ke akun JastipKu Anda</p>
+                </div>
+                
+                <form method="POST" action="{{ url_for('main.login') }}">
+                    <div class="mb-3">
+                        <label for="email_or_username" class="form-label">Email atau Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person-circle"></i></span>
+                            <input type="text" class="form-control" id="email_or_username" name="email_or_username" required>
+                        </div>
+                        <small class="text-muted">Masukkan email untuk Jastipper, username/email untuk Buyer</small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 py-2 mb-3">
+                        <i class="bi bi-check-circle"></i> Login
+                    </button>
+                    
+                    <div class="text-center">
+                        <span class="text-muted">Belum punya akun?</span>
+                        <a href="{{ url_for('main.register') }}">Daftar disini</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
